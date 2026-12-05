@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Someone's Home · Across the River</title>
+  <meta name="description" content="Presentación de Someone's Home, Relato 01: Across the River. Terror narrativo en primera persona hecho en Unity 6." />
+  <meta name="theme-color" content="#0b0a0d" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="img/fondos/hero.webp" as="image" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animaciones.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Controles del cronómetro (solo CSS): pausa -->
+  <input type="checkbox" id="pausa" class="sr-only" />
+
+  <!-- Capa de cinta VHS -->
+  <div class="vhs" aria-hidden="true"><div class="vhs__scan"></div><div class="vhs__grain"></div></div>
+
+  <!-- OSD de la cámara, como en el juego. El contador arranca al pulsar PLAY. -->
+  <div class="osd" aria-hidden="true">
+    <span class="osd__mode"></span> SP <span class="osd__counter"></span>
+    <label for="pausa" class="osd__pause" title="Pausar o seguir el cronómetro">❚❚</label>
+  </div>
+
+  <!-- Navegación SPIDER -->
+  <nav class="spider" aria-label="Secciones">
+    <a href="#situation" class="nav-s"><b>S</b><span>Situation</span></a>
+    <a href="#pillars" class="nav-p"><b>P</b><span>Pillars</span></a>
+    <a href="#implementation" class="nav-i"><b>I</b><span>Implementation</span></a>
+    <a href="#demo" class="nav-d"><b>D</b><span>Demo</span></a>
+    <a href="#evolution" class="nav-e"><b>E</b><span>Evolution</span></a>
+    <a href="#reflection" class="nav-r"><b>R</b><span>Reflection</span></a>
+  </nav>
+
+  <main>
+    <!-- ═════════════ INICIO ═════════════ -->
+    <section class="sec hero" id="hero">
+      <div class="hero__content">
+        <p class="kicker rv">Basado en hechos reales · Relato 01</p>
+        <h1 class="hero__title">Someone's Home</h1>
+        <p class="hero__sub rv">Across the River</p>
+        <p class="hero__quote rv">«Hay cosas que es mejor no mirar al otro lado del río».</p>
+        <a class="btn-play rv" href="#situation"><span class="btn-play__icon">▶</span> PLAY <span class="btn-play__hint">Comenzar la exposición</span></a>
+        <p class="hero__meta rv">Terror narrativo en primera persona · Unity 6 · URP</p>
+      </div>
+      <p class="sec__osd" aria-hidden="true"><span>INTRO</span><span>PM 5:36<br />AUG.14 1998</span></p>
+      <p class="scroll-cue" aria-hidden="true">desplázate · Espacio o AvPág para avanzar</p>
+    </section>
+
+    <!-- ═════════════ S · SITUATION ═════════════ -->
+    <section class="sec situation" id="situation">
+      <div class="panel">
+        <p class="letter rv"><b>S</b> Situation</p>
+        <h2 class="rv">Un encargo simple: ir a buscar a tu hermano.</h2>
+        <p class="lead rv">Alex y su hermano menor Sam pasan el fin de semana en una casa de campo en Wenatchee. La cena está lista y Sam no volvió del río. Al otro lado del agua, algo parecido a un venado se pone de pie.</p>
+        <dl class="facts rv">
+          <div><dt>Género</dt><dd>Terror narrativo · suspenso psicológico</dd></div>
+          <div><dt>Perspectiva</dt><dd>Primera persona</dd></div>
+          <div class="wide"><dt>Ambientación</dt><dd>Casa rural, campo y río. Del atardecer del 14 de agosto de 1998 a la mañana siguiente, grabado como una cinta VHS casera.</dd></div>
+          <div><dt>Para quién</dt><dd>Jugadores de terror narrativo y <i>slice-of-life horror</i>, que prefieren la tensión al susto fácil.</dd></div>
+          <div><dt>La experiencia</dt><dd>Que lo cotidiano se vuelva inquietante: el miedo viene de la anticipación.</dd></div>
+        </dl>
+      </div>
+      <div class="filmstrip rv" aria-label="Capturas reales del juego">
+        <figure class="big"><img loading="lazy" src="img/capturas/exterior_llegada.webp" alt="La casa al llegar, con Emily en el patio" /><figcaption>Llegada · PM 5:36</figcaption></figure>
+        <figure><img loading="lazy" src="img/capturas/interior_casa.webp" alt="La cocina de la casa al atardecer" /><figcaption>La cocina</figcaption></figure>
+        <figure><img loading="lazy" src="img/capturas/campo_bosque.webp" alt="El campo con el sol bajo" /><figcaption>El campo</figcaption></figure>
+        <figure><img loading="lazy" src="img/capturas/rio_columpio.webp" alt="El columpio junto al río" /><figcaption>El columpio</figcaption></figure>
+        <figure><img loading="lazy" src="img/capturas/noche_linterna.webp" alt="La noche con la linterna" /><figcaption>La noche</figcaption></figure>
+        <p class="filmstrip__note">Capturas de la build del juego</p>
+      </div>
+      <p class="sec__osd" aria-hidden="true"><span>S · SITUATION <i>≈ 0:45</i></span><span>PM 6:12<br />AUG.14 1998</span></p>
+    </section>
+
+    <!-- ═════════════ P · PILLARS ═════════════ -->
+    <section class="sec pillars" id="pillars">
+      <header class="sec__head">
+        <p class="letter rv"><b>P</b> Pillars</p>
+        <h2 class="rv">Tres pilares. No diez.</h2>
+      </header>
+      <ol class="pillar-list">
+        <li class="pillar rv">
+          <div class="pillar__visual pillar__visual--eye" aria-hidden="true"><span class="eye"><i></i></span></div>
+          <span class="pillar__num">01</span>
+          <h3>La anticipación, no el susto</h3>
+          <p>La cosa solo cambia cuando no la miras: si apartas la vista unos segundos, al volver su boca dice tu nombre. Antes de que aparezca, los grillos se callan.</p>
+          <p class="pillar__mech">Mecánica de mirada · tensión dinámica · audio 3D</p>
+        </li>
+        <li class="pillar rv">
+          <div class="pillar__visual" aria-hidden="true"><img loading="lazy" src="img/capturas/interior_casa.webp" alt="" /></div>
+          <span class="pillar__num">02</span>
+          <h3>Lo cotidiano se vuelve inquietante</h3>
+          <p>Poner la mesa, sacar la basura, subir el breaker. Las tareas te obligan a recorrer la casa y el campo justo cuando no quieres salir.</p>
+          <p class="pillar__mech">Objetivos que se tachan · inventario · celular de 1998</p>
+        </li>
+        <li class="pillar rv">
+          <div class="pillar__visual pillar__visual--tape" aria-hidden="true">
+            <span class="tape-osd tape-osd--tl">PLAY ▶ SP 0:12:07</span>
+            <span class="tape-osd tape-osd--br">PM 7:22<br />AUG.14 1998</span>
+            <img loading="lazy" src="img/capturas/borde_colina.webp" alt="" />
+          </div>
+          <span class="pillar__num">03</span>
+          <h3>Basado en un relato real</h3>
+          <p>Sigue el testimonio de dos hermanos en Wenatchee (EE. UU.): el columpio, la voz que dice tu nombre, el diálogo literal. Todo se ve como una cinta casera de 1998.</p>
+          <p class="pillar__mech">Diálogos del testimonio · epílogo · filtro VHS</p>
+        </li>
+      </ol>
+      <p class="sec__osd" aria-hidden="true"><span>P · PILLARS <i>≈ 0:50</i></span><span>PM 7:22<br />AUG.14 1998</span></p>
+    </section>
+
+    <!-- ═════════════ I · IMPLEMENTATION ═════════════ -->
+    <section class="sec implementation" id="implementation">
+      <header class="sec__head">
+        <p class="letter rv"><b>I</b> Implementation</p>
+        <h2 class="rv">Cómo se construyó</h2>
+      </header>
+
+      <ul class="stack rv" aria-label="Tecnologías">
+        <li><b>Unity 6000.6.4f1</b></li><li>URP · Render Graph</li><li>C#</li><li>Cinemachine</li><li>Timeline</li>
+        <li>Shader Graph</li><li>Input System</li><li>AI Navigation</li><li>TextMeshPro</li><li><b>Blender 5 · Python</b></li><li>Git · GitHub</li>
+      </ul>
+
+      <div class="arch rv">
+        <div class="arch__col">
+          <p class="arch__title">1 · Contenido generado con código</p>
+          <div class="node">build_characters.py<small>personajes con esqueleto y animaciones</small></div>
+          <div class="node">build_environment.py · build_nature.py<small>casa, columpio, árboles, rocas</small></div>
+          <div class="node">generate_pbr_textures.py<small>texturas PBR tileables</small></div>
+        </div>
+        <div class="arch__arrow" aria-hidden="true"><span>FBX + PBR</span></div>
+        <div class="arch__col">
+          <p class="arch__title">2 · Herramientas de editor (C#)</p>
+          <div class="node">CharacterSetup · EnvironmentSetup<small>materiales, prefabs, colliders</small></div>
+          <div class="node">NatureSetup.Populate()<small>vegetación con semilla fija</small></div>
+          <div class="node">ShaderGraphBuilder<small>SG_Agua · SG_Criatura · SG_OjosCriatura</small></div>
+        </div>
+        <div class="arch__arrow" aria-hidden="true"><span>Hito3_Main</span></div>
+        <div class="arch__col arch__col--runtime">
+          <p class="arch__title">3 · El juego en ejecución</p>
+          <div class="node node--core">Level1Director<small>máquina de estados del relato</small></div>
+          <div class="node-row">
+            <div class="node">Interactor · Inventario<small>tareas y objetos</small></div>
+            <div class="node">HUD · Phone<small>objetivos, subtítulos, SMS</small></div>
+          </div>
+          <div class="node-row">
+            <div class="node">TensionManager<small>Atmosphere · Weather · VHS</small></div>
+            <div class="node">RiverCreature · Stalker<small>la cosa y la persecución</small></div>
+          </div>
+          <div class="node">Pases de render propios<small>cinta VHS · rayos de luz · haz de la linterna</small></div>
+        </div>
+      </div>
+
+      <div class="decisions">
+        <div class="decision rv">
+          <h3>El arte sale de scripts</h3>
+          <p>Si cambia un modelo se regenera desde Blender, no se retoca a mano. Los personajes de esta página son esos mismos modelos.</p>
+        </div>
+        <div class="decision rv">
+          <h3>Se mide en la build, no en el Editor</h3>
+          <dl class="metrics">
+            <div><dt>Draw calls</dt><dd>1 543 <i>→</i> 524</dd></div>
+            <div><dt>GPU por frame</dt><dd>3,35 <i>→</i> 1,68 ms</dd></div>
+            <div><dt>GC Alloc por frame</dt><dd>316 B <i>→</i> 0</dd></div>
+          </dl>
+        </div>
+        <div class="decision rv">
+          <h3>La cosa no usa NavMesh</h3>
+          <p>Corre por el terreno con un script (5,6 m/s contra 4,4 del jugador). El NavMesh se midió aparte: con 800 agentes cuesta 0,24 ms.</p>
+        </div>
+      </div>
+      <p class="sec__osd" aria-hidden="true"><span>I · IMPLEMENTATION <i>≈ 1:00</i></span><span>PM 7:58<br />AUG.14 1998</span></p>
+    </section>
+
+    <!-- ═════════════ D · DEMO ═════════════
+         Todo se elige con radios y checkboxes ocultos + :has(). Los modelos son los del juego, pre-renderizados. -->
+    <section class="sec demo" id="demo">
+      <input type="radio" name="pj" id="pj-sam" class="sr-only" checked />
+      <input type="radio" name="pj" id="pj-emily" class="sr-only" />
+      <input type="radio" name="pj" id="pj-tammy" class="sr-only" />
+      <input type="radio" name="pj" id="pj-cosa" class="sr-only" />
+      <input type="checkbox" id="noche" class="sr-only" />
+
+      <header class="demo__head">
+        <p class="letter rv"><b>D</b> Demo</p>
+        <h2 class="rv">Los personajes</h2>
+      </header>
+
+      <div class="demo__cast rv" role="group" aria-label="Personajes">
+        <label for="pj-sam" class="cast-sam"><span>Sam</span><small>el hermano</small></label>
+        <label for="pj-emily" class="cast-emily"><span>Emily</span><small>la amiga</small></label>
+        <label for="pj-tammy" class="cast-tammy"><span>Tammy</span><small>la mamá de Emily</small></label>
+        <label for="pj-cosa" class="cast-cosa"><span>La cosa</span><small>al otro lado del río</small></label>
+      </div>
+
+      <!-- Una ficha por personaje: visor (vuelta o animación) + información -->
+      <article class="ficha ficha--sam">
+        <input type="radio" name="clip-sam" id="sam-v" class="sr-only r-v" checked />
+        <input type="radio" name="clip-sam" id="sam-1" class="sr-only r-1" />
+        <input type="radio" name="clip-sam" id="sam-2" class="sr-only r-2" />
+        <input type="radio" name="clip-sam" id="sam-3" class="sr-only r-3" />
+        <input type="radio" name="clip-sam" id="sam-4" class="sr-only r-4" />
+        <figure class="visor">
+          <img class="m-v dia" loading="lazy" src="img/personajes/Sam_vuelta_atardecer.webp" alt="Sam girando, al atardecer" />
+          <img class="m-v noche" loading="lazy" src="img/personajes/Sam_vuelta_noche.webp" alt="Sam girando, de noche con la linterna" />
+          <img class="m-1" loading="lazy" src="img/personajes/Sam_Shiver.webp" alt="Sam temblando" />
+          <img class="m-2" loading="lazy" src="img/personajes/Sam_Scream.webp" alt="Sam gritando" />
+          <img class="m-3" loading="lazy" src="img/personajes/Sam_Run.webp" alt="Sam corriendo" />
+          <img class="m-4" loading="lazy" src="img/personajes/Sam_Sit.webp" alt="Sam sentado" />
+          <figcaption class="visor__osd">● REC <span>SAM_RIG.FBX</span></figcaption>
+        </figure>
+        <div class="info">
+          <p class="info__role">El hermano menor</p>
+          <h3>Sam</h3>
+          <p>Lo encuentras en el columpio junto al río. Se pone de pie mirando al otro lado del agua, tiembla y grita cuando la ve.</p>
+          <p class="info__label">Animaciones del juego</p>
+          <div class="clips">
+            <label for="sam-v">Vuelta</label><label for="sam-1">Temblar</label><label for="sam-2">Gritar</label><label for="sam-3">Correr</label><label for="sam-4">Sentado</label>
+          </div>
+          <dl class="stats"><div><dt>Clips en el juego</dt><dd>6</dd></div><div><dt>Componente</dt><dd>BrotherNPC</dd></div><div><dt>Altura</dt><dd>1,65 m</dd></div></dl>
+        </div>
+      </article>
+
+      <article class="ficha ficha--emily">
+        <input type="radio" name="clip-emily" id="emily-v" class="sr-only r-v" checked />
+        <input type="radio" name="clip-emily" id="emily-1" class="sr-only r-1" />
+        <input type="radio" name="clip-emily" id="emily-2" class="sr-only r-2" />
+        <figure class="visor">
+          <img class="m-v dia" loading="lazy" src="img/personajes/Emily_vuelta_atardecer.webp" alt="Emily girando, al atardecer" />
+          <img class="m-v noche" loading="lazy" src="img/personajes/Emily_vuelta_noche.webp" alt="Emily girando, de noche" />
+          <img class="m-1" loading="lazy" src="img/personajes/Emily_Talk.webp" alt="Emily hablando" />
+          <img class="m-2" loading="lazy" src="img/personajes/Emily_Walk.webp" alt="Emily caminando" />
+          <figcaption class="visor__osd">● REC <span>EMILY_RIG.FBX</span></figcaption>
+        </figure>
+        <div class="info">
+          <p class="info__role">La amiga</p>
+          <h3>Emily</h3>
+          <p>Te dice dónde está Sam. Al volver del río, una voz igual a la suya te llama desde la orilla.</p>
+          <p class="info__label">Animaciones del juego</p>
+          <div class="clips"><label for="emily-v">Vuelta</label><label for="emily-1">Hablar</label><label for="emily-2">Caminar</label></div>
+          <dl class="stats"><div><dt>Clips en el juego</dt><dd>3</dd></div><div><dt>Componente</dt><dd>NpcLife</dd></div><div><dt>Altura</dt><dd>1,61 m</dd></div></dl>
+        </div>
+      </article>
+
+      <article class="ficha ficha--tammy">
+        <input type="radio" name="clip-tammy" id="tammy-v" class="sr-only r-v" checked />
+        <input type="radio" name="clip-tammy" id="tammy-1" class="sr-only r-1" />
+        <input type="radio" name="clip-tammy" id="tammy-2" class="sr-only r-2" />
+        <figure class="visor">
+          <img class="m-v dia" loading="lazy" src="img/personajes/Tammy_vuelta_atardecer.webp" alt="Tammy girando, al atardecer" />
+          <img class="m-v noche" loading="lazy" src="img/personajes/Tammy_vuelta_noche.webp" alt="Tammy girando, de noche" />
+          <img class="m-1" loading="lazy" src="img/personajes/Tammy_Talk.webp" alt="Tammy hablando" />
+          <img class="m-2" loading="lazy" src="img/personajes/Tammy_Walk.webp" alt="Tammy caminando" />
+          <figcaption class="visor__osd">● REC <span>TAMMY_RIG.FBX</span></figcaption>
+        </figure>
+        <div class="info">
+          <p class="info__role">La mamá de Emily</p>
+          <h3>Tammy</h3>
+          <p>«La cena está lista, ¿puedes ir por tu hermano?». Su encargo empieza el relato, y de noche la cosa también imita su voz.</p>
+          <p class="info__label">Animaciones del juego</p>
+          <div class="clips"><label for="tammy-v">Vuelta</label><label for="tammy-1">Hablar</label><label for="tammy-2">Caminar</label></div>
+          <dl class="stats"><div><dt>Clips en el juego</dt><dd>3</dd></div><div><dt>Componente</dt><dd>NpcLife</dd></div><div><dt>Altura</dt><dd>1,72 m</dd></div></dl>
+        </div>
+      </article>
+
+      <article class="ficha ficha--cosa">
+        <input type="radio" name="clip-cosa" id="cosa-v" class="sr-only r-v" checked />
+        <input type="radio" name="clip-cosa" id="cosa-1" class="sr-only r-1" />
+        <input type="radio" name="clip-cosa" id="cosa-2" class="sr-only r-2" />
+        <figure class="visor">
+          <img class="m-v dia" loading="lazy" src="img/personajes/LaCosa_vuelta_atardecer.webp" alt="La cosa girando, al atardecer" />
+          <img class="m-v noche" loading="lazy" src="img/personajes/LaCosa_vuelta_noche.webp" alt="La cosa girando, de noche, con los ojos encendidos" />
+          <img class="m-1" loading="lazy" src="img/personajes/LaCosa_Walk.webp" alt="La cosa caminando" />
+          <img class="m-2" loading="lazy" src="img/personajes/LaCosa_Run.webp" alt="La cosa corriendo" />
+          <figcaption class="visor__osd">● REC <span>LACOSA_RIG.FBX</span></figcaption>
+        </figure>
+        <div class="info">
+          <p class="info__role">Al otro lado del río</p>
+          <h3>La cosa</h3>
+          <p>Algo parecido a un venado, de pie en dos patas. Respira, su cabeza sigue al jugador y la boca solo se mueve cuando no la miras. En el regreso te persigue por el campo.</p>
+          <p class="info__label">Animaciones del juego</p>
+          <div class="clips"><label for="cosa-v">Vuelta</label><label for="cosa-1">Caminar</label><label for="cosa-2">Correr</label></div>
+          <dl class="stats"><div><dt>Clips en el juego</dt><dd>3</dd></div><div><dt>Componente</dt><dd>RiverCreature · Stalker</dd></div><div><dt>Altura</dt><dd>3,4 m</dd></div><div><dt>Shaders</dt><dd>SG_Criatura · SG_OjosCriatura</dd></div></dl>
+        </div>
+      </article>
+
+      <div class="demo__bar rv">
+        <label for="noche" class="toggle"><span class="t-dia">Atardecer</span><span class="t-noche">Noche</span></label>
+        <p class="demo__hint">La vuelta de noche enciende la linterna</p>
+      </div>
+
+      <aside class="live rv">
+        <p class="live__title">● REC · Juego en vivo</p>
+        <ul>
+          <li><kbd>W A S D</kbd> mover</li><li><kbd>Shift</kbd> correr</li><li><kbd>E</kbd> interactuar</li>
+          <li><kbd>Tab</kbd> celular</li><li><kbd>Q</kbd> llamar / soltar</li>
+        </ul>
+      </aside>
+      <p class="sec__osd" aria-hidden="true"><span>D · DEMO <i>≈ 2:00</i></span><span class="osd-hora">PM 8:14<br />AUG.14 1998</span></p>
+    </section>
+
+    <!-- ═════════════ E · EVOLUTION ═════════════ -->
+    <section class="sec evolution" id="evolution">
+      <header class="sec__head">
+        <p class="letter rv"><b>E</b> Evolution</p>
+        <h2 class="rv">De dónde vino y hacia dónde iría</h2>
+      </header>
+      <div class="timeline rv">
+        <ol>
+          <li style="--i:0"><time>Idea</time><h3>Una antología</h3><p>Cada relato, un nivel: <i>Not My Dog</i>, <i>Knock Twice</i>, <i>The Visit</i>. Se decidió pulir uno solo al 100 %.</p></li>
+          <li style="--i:1"><time>04 nov</time><h3>Proyecto base</h3><p>Unity 6, URP y Cinemachine.</p></li>
+          <li style="--i:2"><time>06 nov</time><h3>Primer jugable</h3><p>Sistemas del Relato 1, herramientas de editor y modelos de Blender. El exterior completo.</p></li>
+          <li style="--i:3"><time>09 nov</time><h3>Más relato</h3><p>Llegada a la casa, apagón con linterna, cobertizo y la mañana siguiente con huellas.</p></li>
+          <li style="--i:4"><time>10 nov</time><h3>Shaders propios</h3><p>Agua, piel y ojos de la criatura en Shader Graph.</p></li>
+          <li style="--i:5"><time>17 nov</time><h3>Optimización</h3><p>Frame time −31 %, draw calls 1 543 → 524 y menú de gráficos con presets.</p></li>
+          <li style="--i:6"><time>26 nov</time><h3>QA y code freeze</h3><p>9 bugs documentados, personajes con esqueleto, atardecer y noche con luna, persecución.</p></li>
+          <li style="--i:7" class="is-now"><time>Hoy</time><h3>Relato completo</h3><p>Se juega de principio a fin, con final malo si abres la puerta de noche. Un bot lo recorre entero.</p></li>
+        </ol>
+        <div class="future">
+          <p class="future__title">Con un mes más <span>(no implementado)</span></p>
+          <ul>
+            <li>Relatos 2 y 3 de la antología</li>
+            <li>Build WebGL publicada</li>
+            <li>Voces grabadas para los diálogos</li>
+            <li>Pruebas en gráfica integrada</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sec__osd" aria-hidden="true"><span>E · EVOLUTION <i>≈ 0:50</i></span><span>PM 11:20<br />AUG.14 1998</span></p>
+    </section>
+
+    <!-- ═════════════ R · REFLECTION ═════════════ -->
+    <section class="sec reflection" id="reflection">
+      <header class="sec__head">
+        <p class="letter rv"><b>R</b> Reflection</p>
+        <h2 class="rv">Lo que aprendimos</h2>
+      </header>
+      <div class="reflect">
+        <ul class="lessons rv">
+          <li><b>Medir antes de optimizar.</b> El juego estaba limitado por la GPU, no por los scripts.</li>
+          <li><b>Una zona bien resuelta vale más que tres a medias.</b> Pasamos de una antología a un solo relato.</li>
+          <li><b>El arte generado con código es reproducible.</b> Un cambio en el script regenera todo el escenario.</li>
+        </ul>
+        <table class="problems rv">
+          <caption>Problemas y soluciones</caption>
+          <tbody>
+            <tr><th>El relato se trababa después del apagón</th><td>Un bot que juega el nivel entero lo encontró. El trigger de la casa ahora acepta al jugador que ya está dentro.</td></tr>
+            <tr><th>Con batería, la laptop frenaba la GPU</th><td>Medimos con el cargador y registramos la energía en cada corrida.</td></tr>
+            <tr><th>El NavMesh de la build ignoraba las rocas</th><td>Se hornea en el Editor y la build carga el asset.</td></tr>
+            <tr><th>Dos personas en la misma escena</th><td>Una persona por escena a la vez, ramas y Pull Requests.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="closing-thought rv">En el terror, lo que no se muestra asusta más. En el motor, lo que no se ve no se dibuja.</p>
+      <p class="sec__osd" aria-hidden="true"><span>R · REFLECTION <i>≈ 0:45</i></span><span>AM 3:07<br />AUG.15 1998</span></p>
+    </section>
+
+    <!-- ═════════════ CIERRE ═════════════ -->
+    <section class="sec end" id="end">
+      <div class="end__content">
+        <h2 class="end__title rv">Someone's Home</h2>
+        <p class="end__tag rv">Sometimes, the thing outside knows your name.</p>
+        <ul class="team rv">
+          <li>Josua Silva Medina</li>
+          <li>Michael Ticona Huaman</li>
+        </ul>
+        <p class="end__meta rv">Desarrollo de Videojuegos · 24UC00320 · Universidad Continental<br />Docente: Mg. Víctor Alfonzo Cornejo Arismendi</p>
+        <p class="end__q rv">¿Preguntas?</p>
+      </div>
+      <p class="sec__osd" aria-hidden="true"><span>STOP ■</span><span>AM 6:02<br />AUG.15 1998</span></p>
+    </section>
+  </main>
+</body>
+</html>

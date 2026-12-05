@@ -1,0 +1,58 @@
+/* Entradas al llegar a cada sección y efectos de cinta */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(4px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 120ms + var(--d, 0ms));
+}
+.is-in [data-reveal] { opacity: 1; transform: none; filter: none; }
+
+/* escalonado automático dentro de cada sección */
+.sec [data-reveal]:nth-child(2) { --d: 90ms; }
+.sec [data-reveal]:nth-child(3) { --d: 180ms; }
+.sec [data-reveal]:nth-child(4) { --d: 270ms; }
+.sec [data-reveal]:nth-child(5) { --d: 360ms; }
+.sec [data-reveal]:nth-child(6) { --d: 450ms; }
+
+/* el título aparece como una señal que se estabiliza */
+.hero.is-in .hero__title { animation: tune-in 2.2s var(--ease) both; }
+@keyframes tune-in {
+  0% { opacity: 0; letter-spacing: 0.25em; filter: blur(14px); }
+  35% { opacity: 0.6; text-shadow: 6px 0 rgba(255, 60, 60, 0.6), -6px 0 rgba(60, 200, 255, 0.5); }
+  100% { opacity: 1; letter-spacing: -0.01em; filter: none; }
+}
+
+/* línea de tiempo: los hitos aparecen en orden */
+.timeline ol > li { opacity: 0; transform: translateY(12px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); transition-delay: calc(var(--i) * 110ms + 300ms); }
+.is-in .timeline ol > li { opacity: 1; transform: none; }
+
+/* salto de tracking al cambiar de sección (como VhsLook.Pulse() del juego) */
+.vhs.is-glitch .vhs__track { animation: track 0.55s linear; }
+.vhs.is-glitch ~ main .sec.is-active, .vhs.is-glitch ~ .osd { animation: jitter 0.45s steps(4) 1; }
+@keyframes track {
+  0% { top: 105vh; opacity: 1; }
+  100% { top: -20vh; opacity: 1; }
+}
+@keyframes jitter {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(4px) skewX(-1deg); }
+  75% { transform: translateX(-2px); }
+  100% { transform: none; }
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes flow { to { background-position: 20px 0; } }
+@keyframes eye-blink {
+  0%, 46%, 50%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.05); }
+}
+
+.scroll-cue { animation: cue 2.6s ease-in-out infinite; }
+@keyframes cue { 50% { opacity: 0.35; transform: translate(-50%, 6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  [data-reveal], .timeline ol > li { opacity: 1; transform: none; filter: none; }
+}
