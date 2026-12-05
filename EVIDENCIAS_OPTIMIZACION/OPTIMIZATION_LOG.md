@@ -6,7 +6,7 @@ Cada fila se midió por separado, aplicando una optimización a la vez sobre la 
 
 | # | Optimización | Antes | Después | Ganancia | Quién | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- |
-| OPT-00 | GPU Instancing en vegetación (sprint anterior) | 1,41 M tri visibles | 7,03 M tri con +0,60 ms CPU | ×5 vegetación por el mismo presupuesto | vJos13 | 04_GPU_INSTANCING/, informe v1 |
+| OPT-00 | GPU Instancing en vegetación | 1,41 M tri visibles | 7,03 M tri con +0,60 ms CPU | ×5 vegetación por el mismo presupuesto | vJos13 | 04_GPU_INSTANCING/ |
 | OPT-01 | SSAO: de DepthNormals a resolución completa a Depth a media resolución | GPU 3,35 ms · 1 543 DC · 10,98 M tri · 657 sombras | GPU 2,55 ms · 1 097 DC · 8,74 M tri · 657 sombras | GPU −0,80 ms (−23,8 %); DC −446 (−28,9 %) | vJos13 | 07_COMPARATIVAS/sprint_s14/datos_crudos/r*_C1_SSAO.json |
 | OPT-02 | Sombras: 229 objetos pequeños o lejanos sin sombra y 2 cascadas en vez de 4 | GPU 2,55 ms · 1 098 DC · 8,74 M tri · 656 sombras | GPU 2,03 ms · 769 DC · 5,89 M tri · 323 sombras | GPU −0,52 ms (−20,4 %); DC −329 (−30,0 %) | vJos13 | 07_COMPARATIVAS/sprint_s14/datos_crudos/r*_CFG2.json |
 | OPT-03 | Occlusion Culling horneado (antes activado pero sin datos) | GPU 2,03 ms · 769 DC · 5,89 M tri · 323 sombras | GPU 1,97 ms · 613 DC · 5,77 M tri · 323 sombras | GPU −0,06 ms (−3,1 %); DC −156 (−20,3 %) | vJos13 | 07_COMPARATIVAS/sprint_s14/datos_crudos/r*_CFG3.json |

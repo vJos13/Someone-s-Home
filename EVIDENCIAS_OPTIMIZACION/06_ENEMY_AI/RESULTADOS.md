@@ -1,6 +1,6 @@
 # OPT-07 · Caching de GetComponent (no hay EnemyAI)
 
-El proyecto no tiene una clase `EnemyAI` (ver informe v1: `git log --all -S EnemyAI` vacío) y, por indicación del equipo,
+El proyecto no tiene una clase `EnemyAI` (`git log --all -S EnemyAI` no devuelve nada) y, por indicación del equipo,
 no se implementó la práctica del guardia con NavMesh. Se revisó todo el código de juego buscando `GetComponent`, `Find` y
 `FindObjectOfType` dentro de `Update`:
 
