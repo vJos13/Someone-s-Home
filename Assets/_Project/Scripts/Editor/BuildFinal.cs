@@ -14,6 +14,16 @@ namespace SomeonesHome.EditorTools
         [MenuItem("Someone's Home/Build Final/Linux")]
         public static void Linux() => Build(BuildTarget.StandaloneLinux64, "Builds/Linux/SomeonesHome.x86_64");
 
+        /// <summary>WebGL para jugar en el navegador (itch.io): Gzip + decompression fallback, porque itch.io
+        /// no envía las cabeceras Content-Encoding que necesitan los archivos comprimidos de Unity.</summary>
+        [MenuItem("Someone's Home/Build Final/WebGL (itch.io)")]
+        public static void WebGL()
+        {
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback = true;
+            Build(BuildTarget.WebGL, "Builds/WebGL");
+        }
+
         static void Build(BuildTarget target, string path)
         {
             var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions
