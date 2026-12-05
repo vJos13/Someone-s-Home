@@ -37,6 +37,21 @@ namespace SomeonesHome
         };
         static Vector3 V(float x, float z) => new(x, 0f, z);
 
+        /// <summary>Build lanzada con "-autoplay": el bot juega solo (para grabar el video de respaldo) y cierra al terminar.</summary>
+        static bool quitWhenDone;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void FromCommandLine()
+        {
+            var args = System.Environment.GetCommandLineArgs();
+            if (System.Array.IndexOf(args, "-autoplay") < 0) return;
+            var p = FindAnyObjectByType<FirstPersonController>();
+            if (!p || p.GetComponent<AutoPlaythrough>()) return;
+            quitWhenDone = true;
+            Application.runInBackground = true;   // la grabación no se pausa si la ventana pierde el foco
+            if (!p.GetComponent<AutoPlaytest>()) p.gameObject.AddComponent<AutoPlaytest>();
+            p.gameObject.AddComponent<AutoPlaythrough>();
+        }
+
         /// <summary>Centros de las piedras del sendero (Roca_00 = arriba … última = abajo).</summary>
         static Vector3[] Stones(bool down)
         {
@@ -322,6 +337,11 @@ namespace SomeonesHome
             Log(B() == "fin" ? "FIN" : "FIN MALO");
             Step = "fin";
             Finished = true;
+            if (quitWhenDone)
+            {
+                yield return new WaitForSecondsRealtime(8f);
+                Application.Quit();
+            }
         }
 
         bool HudSays(string s)
